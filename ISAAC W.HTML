@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISAAC WAFULA - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #fff;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            transition: background-image 1s ease-in-out, background-color 1s ease-in-out;
+            position: relative;
+        }
+
+        .site-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            pointer-events: none;
+            z-index: 500;
+            transition: background 0.5s ease;
+        }
+
+        nav,
+        .hero,
+        .dashboard,
+        .about,
+        .skills,
+        .gallery,
+        .projects,
+        .contact,
+        footer {
+            color: #fff;
+        }
+
+        nav a,
+        .hero p,
+        .hero h1,
+        .hero .cta-button,
+        .dashboard-card h3,
+        .dashboard-card p,
+        .dashboard-card li,
+        .about h2,
+        .about p,
+        .skills h2,
+        .skill-card h3,
+        .gallery h2,
+        .contact-links a,
+        footer p {
+            color: #fff;
+        }
+
+        .cta-button {
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+
+        .hero .cta-button:hover {
+            background: rgba(255, 255, 255, 1);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.12rem;
+            color: #00e5ff;
+            text-shadow: 1px 1px 2px #1c1c1c, 3px 3px 6px #0a2855;
+            transform: perspective(500px) rotateX(8deg);
+            transition: transform 0.25s ease, color 0.25s ease;
+        }
+
+        nav .logo:hover {
+            color: #fff;
+            transform: perspective(500px) rotateX(8deg) scale(1.03);
+        }
+
+        .countdown-wrapper {
+            margin: 2rem auto 3rem auto;
+            max-width: 740px;
+            background: rgba(255,255,255,0.15);
+            border: 2px solid rgba(255,255,255,0.35);
+            border-radius: 18px;
+            backdrop-filter: blur(10px);
+            padding: 1.25rem;
+            box-shadow: 0 14px 30px rgba(20, 50, 80, 0.35);
+            text-align: center;
+        }
+
+        .countdown-wrapper h2 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: #ffef8e;
+            text-transform: uppercase;
+            letter-spacing: 0.1rem;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .countdown-item {
+            background: rgba(255,255,255,0.25);
+            border: 1px solid rgba(255,255,255,0.6);
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            min-width: 95px;
+            box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .countdown-item span {
+            display: block;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .countdown-item small {
+            display: block;
+            margin-top: 0.2rem;
+            font-size: 0.78rem;
+            color: #e0e0e0;
+            text-transform: uppercase;
+            letter-spacing: 0.05rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        /* Dashboard Section */
+        .dashboard {
+            background: white;
+            padding: 4rem 2rem;
+        }
+
+        .dashboard h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #667eea;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .dashboard-card {
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .dashboard-card:nth-child(1) {
+            background: linear-gradient(135deg, #5b8def 0%, #2f61d8 100%);
+        }
+
+        .dashboard-card:nth-child(2) {
+            background: linear-gradient(135deg, #ff8e5b 0%, #ef5c2d 100%);
+        }
+
+        .dashboard-card:nth-child(3) {
+            background: linear-gradient(135deg, #57d4a4 0%, #2ea978 100%);
+        }
+
+        .dashboard-card:nth-child(4) {
+            background: linear-gradient(135deg, #ff65d0 0%, #c94cb4 100%);
+        }
+
+        .dashboard-card:nth-child(5) {
+            background: linear-gradient(135deg, #f5cf43 0%, #d1a21e 100%);
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .dashboard-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dashboard-card p {
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            opacity: 0.95;
+        }
+
+        .dashboard-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .dashboard-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .dashboard-card li:last-child {
+            border-bottom: none;
+        }
+
+        .dashboard-card strong {
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            padding: 4rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero .cta-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 0.5rem;
+        }
+
+        .hero .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #667eea;
+        }
+
+        .about p {
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        /* Skills Section */
+        .skills {
+            padding: 4rem 2rem;
+            background: #f8f9fa;
+        }
+
+        .skills h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: white;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .skill-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 4rem 2rem;
+        }
+
+        .gallery h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: white;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+            background: white;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-item-placeholder {
+            width: 100%;
+            height: 250px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #999;
+        }
+
+        .gallery-item-info {
+            padding: 1rem;
+            background: white;
+        }
+
+        .gallery-item-info h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-item-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Image Upload Form */
+        .image-upload-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-upload-section h3 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .btn-add-image {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-add-image:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-add-image:active {
+            transform: translateY(0);
+        }
+
+        .gallery-item-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 0, 0, 0.7);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .gallery-item:hover .gallery-item-close {
+            display: flex;
+        }
+
+        .gallery-item-close:hover {
+            background: rgba(255, 0, 0, 0.9);
+        }
+
+        .gallery-item {
+            position: relative;
+        }
+
+        /* Projects Section */
+        .projects {
+            background: white;
+            padding: 4rem 2rem;
+        }
+
+        .projects h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #667eea;
+        }
+
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-card-image {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .project-card-content {
+            padding: 1.5rem;
+        }
+
+        .project-card h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-card a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .project-card a:hover {
+            color: #764ba2;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 0.8rem 1.5rem;
+            border: 2px solid white;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .contact-links a:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .contact-links {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="site-overlay"></div>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Isaac Wafula</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>ISAAC WAFULA</h1>
+        <p>Current Date & Time</p>
+        <div class="countdown-wrapper">
+            <h2 id="time-title">Current Date & Time</h2>
+            <div class="countdown" id="countdown">
+                <div class="countdown-item"><span id="year">0</span><small>Year</small></div>
+                <div class="countdown-item"><span id="month">0</span><small>Month</small></div>
+                <div class="countdown-item"><span id="day">0</span><small>Day</small></div>
+                <div class="countdown-item"><span id="clock">00:00:00</span><small>Time</small></div>
+            </div>
+        </div>
+        <a href="#dashboard" class="cta-button">Go to Dashboard</a>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard" id="dashboard">
+        <h2>My Dashboard</h2>
+        <div class="dashboard-grid">
+            <!-- About Me Card -->
+            <div class="dashboard-card">
+                <h3>👤 About Me</h3>
+                <p>
+                    I'm Isaac Wafula, a passionate developer and designer dedicated to creating innovative solutions. 
+                    I have a strong interest in web development, user experience design, and emerging technologies. 
+                    I believe in continuous learning and pushing the boundaries of what's possible in tech.
+                </p>
+                <p><strong>Location:</strong> Kenya</p>
+                <p><strong>Passion:</strong> Building beautiful, functional digital experiences</p>
+            </div>
+
+            <!-- Education Card -->
+            <div class="dashboard-card">
+                <h3>🎓 Education</h3>
+                <ul>
+                    <li><strong>Diploma</strong><br>Computer Science (In progress) - Rift Valley Institute of Science and Technology</li>
+                    <li><strong>Certifications:</strong><br>Web Development Bootcamp</li>
+                    <li><strong>Online Courses:</strong><br>Advanced JavaScript, React Mastery, UI/UX Design</li>
+                    <li><strong>Self-Learning:</strong><br>Continuous skill development in emerging technologies</li>
+                </ul>
+            </div>
+
+            <!-- Life Section Card -->
+            <div class="dashboard-card">
+                <h3>🌟 Life & Interests</h3>
+                <ul>
+                    <li><strong>Passion:</strong> Technology & Innovation</li>
+                    <li><strong>Hobbies:</strong> Coding, Design, Problem Solving</li>
+                    <li><strong>Community:</strong> Active in tech communities & open source</li>
+                    <li><strong>Philosophy:</strong> Lifelong learner with a growth mindset</li>
+                    <li><strong>Goals:</strong> Build impactful digital products that solve real problems</li>
+                </ul>
+            </div>
+
+            <!-- Skills Overview Card -->
+            <div class="dashboard-card">
+                <h3>💡 Skills Overview</h3>
+                <ul>
+                    <li><strong>Frontend:</strong> HTML, CSS, JavaScript, React, Vue</li>
+                    <li><strong>Backend:</strong> Node.js, Python, Express</li>
+                    <li><strong>Databases:</strong> MongoDB, SQL, Firebase</li>
+                    <li><strong>Tools:</strong> Git, VS Code, Figma, Docker</li>
+                    <li><strong>Soft Skills:</strong> Problem-solving, Communication, Teamwork</li>
+                </ul>
+            </div>
+
+            <!-- Details Card -->
+            <div class="dashboard-card">
+                <h3>📋 Key Details</h3>
+                <ul>
+                    <li><strong>Email:</strong> isaacwafulaetuang1@gmail.com</li>
+                    <li><strong>Specialization:</strong> Full-Stack Web Development</li>
+                    <li><strong>Experience Level:</strong> Intermediate to Advanced</li>
+                    <li><strong>Work Style:</strong> Collaborative, Creative, Detail-Oriented</li>
+                    <li><strong>Availability:</strong> Open to opportunities & collaborations</li>
+                </ul>
+            </div>
+
+            <!-- Achievements Card -->
+            <div class="dashboard-card">
+                <h3>🏆 Achievements</h3>
+                <ul>
+                    <li><strong>Projects Completed:</strong> 10+ successful projects</li>
+                    <li><strong>Clients Served:</strong> 5+ satisfied clients</li>
+                    <li><strong>Contributions:</strong> Active open-source contributor</li>
+                    <li><strong>Recognition:</strong> Recognized for quality and innovation</li>
+                    <li><strong>Learning Path:</strong> Constantly upgrading technical skills</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2>About Me</h2>
+        <p>
+            I'm a passionate developer and designer with a keen eye for creating beautiful, 
+            functional web experiences. With expertise in web development, design, and user experience, 
+            I help bring ideas to life through code and creativity.
+        </p>
+        <p>
+            I'm dedicated to continuous learning and staying updated with the latest technologies 
+            and industry trends. When I'm not coding, you can find me exploring new design concepts 
+            or contributing to the developer community.
+        </p>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <h2>Gallery</h2>
+        
+        <!-- Image Upload Form -->
+        <div class="image-upload-section">
+            <h3>➕ Add New Image</h3>
+            <form id="imageForm" onsubmit="addImage(event)">
+                <div class="form-group">
+                    <label for="imageUrl">Image URL:</label>
+                    <input type="url" id="imageUrl" placeholder="https://example.com/image.jpg" required>
+                </div>
+                <div class="form-group">
+                    <label for="imageTitle">Image Title:</label>
+                    <input type="text" id="imageTitle" placeholder="Enter image title" required>
+                </div>
+                <div class="form-group">
+                    <label for="imageDescription">Description:</label>
+                    <textarea id="imageDescription" placeholder="Enter image description"></textarea>
+                </div>
+                <button type="submit" class="btn-add-image">Add Image to Gallery</button>
+            </form>
+        </div>
+
+        <div class="gallery-container" id="galleryContainer">
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <h2>Skills & Technologies</h2>
+        <div class="skills-container">
+            <div class="skill-card">
+                <h3>Web Development</h3>
+                <p>HTML, CSS, JavaScript, React, Node.js</p>
+            </div>
+            <div class="skill-card">
+                <h3>Design</h3>
+                <p>UI/UX Design, Figma, Adobe Creative Suite</p>
+            </div>
+            <div class="skill-card">
+                <h3>Database</h3>
+                <p>MongoDB, SQL, Firebase</p>
+            </div>
+            <div class="skill-card">
+                <h3>Tools & Methods</h3>
+                <p>Git, Agile, REST APIs, Problem Solving</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <h2>Featured Projects</h2>
+        <div class="projects-container">
+            <div class="project-card">
+                <div class="project-card-image">💼</div>
+                <div class="project-card-content">
+                    <h3>Project One</h3>
+                    <p>A responsive web application built with modern technologies. Features include user authentication, real-time updates, and an intuitive user interface.</p>
+                    <a href="NJORO CONSTITUENCY DEVELOPMENT FUND.pdf" target="_blank">Download Project Plan PDF</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-card-image">🎨</div>
+                <div class="project-card-content">
+                    <h3>Project Two</h3>
+                    <p>Creative design project showcasing UI/UX principles. This project demonstrates attention to detail and modern design trends.</p>
+                    <a href="#">View Project →</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-card-image">🚀</div>
+                <div class="project-card-content">
+                    <h3>Project Three</h3>
+                    <p>Full-stack application with advanced features. Built with scalability and performance in mind, using best practices throughout.</p>
+                    <a href="#">View Project →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2>Let's Connect</h2>
+        <p>I'd love to hear from you! Feel free to reach out.</p>
+        <div class="contact-links">
+            <a href="tel:+254113165995">Call Me</a>
+            <a href="mailto:isaacwafulaetuang1@gmail.com">Email Me</a>
+            <a href="https://wa.me/254113165995" target="_blank">WhatsApp</a>
+            <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+            <a href="https://github.com" target="_blank">GitHub</a>
+            <a href="https://twitter.com" target="_blank">Twitter</a>
+            <a href="Isaac_EtiangResume-2.pdf" target="_blank">Download Project Plan PDF</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Isaac Wafula. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Load gallery from localStorage when page loads
+        window.addEventListener('DOMContentLoaded', function() {
+            loadGalleryFromStorage();
+        });
+
+        // Function to add new image to gallery
+        function addImage(event) {
+            event.preventDefault();
+
+            const imageUrl = document.getElementById('imageUrl').value;
+            const imageTitle = document.getElementById('imageTitle').value;
+            const imageDescription = document.getElementById('imageDescription').value;
+
+            if (!imageUrl || !imageTitle) {
+                alert('Please fill in all required fields!');
+                return;
+            }
+
+            // Create new gallery item
+            const galleryContainer = document.getElementById('galleryContainer');
+            const newItem = document.createElement('div');
+            newItem.className = 'gallery-item';
+            newItem.innerHTML = `
+                <img src="${imageUrl}" alt="${imageTitle}" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+                <button class="gallery-item-close" onclick="removeImage(this)">✕</button>
+                <div class="gallery-item-info">
+                    <h3>${imageTitle}</h3>
+                    <p>${imageDescription || 'Gallery image'}</p>
+                </div>
+            `;
+
+            galleryContainer.appendChild(newItem);
+
+            // Save to localStorage
+            saveGalleryToStorage();
+
+            // Clear form
+            document.getElementById('imageForm').reset();
+            alert('Image added successfully!');
+        }
+
+        // Function to remove image from gallery
+        function removeImage(button) {
+            const galleryItem = button.closest('.gallery-item');
+            galleryItem.remove();
+            saveGalleryToStorage();
+            alert('Image removed from gallery!');
+        }
+
+        // Function to save gallery to localStorage
+        function saveGalleryToStorage() {
+            const galleryContainer = document.getElementById('galleryContainer');
+            const galleryItems = [];
+
+            galleryContainer.querySelectorAll('.gallery-item').forEach(item => {
+                const img = item.querySelector('img');
+                const title = item.querySelector('h3');
+                const description = item.querySelector('.gallery-item-info p');
+
+                if (img) {
+                    galleryItems.push({
+                        imageUrl: img.src,
+                        imageTitle: title.textContent,
+                        imageDescription: description.textContent
+                    });
+                }
+            });
+
+            localStorage.setItem('portfolioGallery', JSON.stringify(galleryItems));
+        }
+
+        // Function to load gallery from localStorage
+        function loadGalleryFromStorage() {
+            const savedGallery = localStorage.getItem('portfolioGallery');
+            const galleryContainer = document.getElementById('galleryContainer');
+
+            if (savedGallery) {
+                const galleryItems = JSON.parse(savedGallery);
+                galleryItems.forEach(item => {
+                    const newItem = document.createElement('div');
+                    newItem.className = 'gallery-item';
+                    newItem.innerHTML = `
+                        <img src="${item.imageUrl}" alt="${item.imageTitle}" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+                        <button class="gallery-item-close" onclick="removeImage(this)">✕</button>
+                        <div class="gallery-item-info">
+                            <h3>${item.imageTitle}</h3>
+                            <p>${item.imageDescription}</p>
+                        </div>
+                    `;
+                    galleryContainer.appendChild(newItem);
+                });
+            }
+        }
+
+        function updateCurrentTime() {
+            const now = new Date();
+            document.getElementById('time-title').textContent = 'Current Date & Time';
+            document.getElementById('year').textContent = now.getFullYear();
+            document.getElementById('month').textContent = String(now.getMonth() + 1).padStart(2, '0');
+            document.getElementById('day').textContent = String(now.getDate()).padStart(2, '0');
+            document.getElementById('clock').textContent = now.toLocaleTimeString('en-US', { hour12: false });
+        }
+
+        updateCurrentTime();
+        setInterval(updateCurrentTime, 1000);
+
+        const backgroundImages = [
+            'WhatsApp Image 2026-03-27 at 11.28.53 PM (1).jpeg',
+            'WhatsApp Image 2026-03-27 at 11.28.53 PM (2).jpeg',
+            'WhatsApp Image 2026-03-27 at 11.28.53 PM.jpeg',
+            'WhatsApp Image 2026-03-27 at 11.28.54 PM (1).jpeg',
+            'WhatsApp Image 2026-03-27 at 11.28.54 PM (2).jpeg',
+            'WhatsApp Image 2026-03-27 at 11.28.54 PM (3).jpeg',
+            'WhatsApp Image 2026-03-27 at 11.28.54 PM.jpeg'
+        ];
+
+        let backgroundIndex = 0;
+
+        function cycleBackground() {
+            const imageUrl = backgroundImages[backgroundIndex];
+            document.body.style.backgroundImage = `url('${imageUrl}')`;
+            backgroundIndex = (backgroundIndex + 1) % backgroundImages.length;
+        }
+
+        cycleBackground();
+        setInterval(cycleBackground, 20000);
+    </script>
+</body>
+</html>
